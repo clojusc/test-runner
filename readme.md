@@ -133,5 +133,6 @@ If both inclusions and exclusions are present, exclusions take priority over inc
 ## Copyright and License
 
 Copyright © Nu North America, Inc.
+Copyright © 2025 Clojure-Aided Enrichment Center
 
 Licensed under the Eclipse Public License, Version 2.0

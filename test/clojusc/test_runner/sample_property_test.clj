@@ -1,4 +1,4 @@
-(ns cognitect.test-runner.sample-property-test
+(ns clojusc.test-runner.sample-property-test
   (:require [clojure.test.check :as tc]
             [clojure.test.check.generators :as gen]
             [clojure.test.check.properties :as prop]

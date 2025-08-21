@@ -1,7 +1,7 @@
-(ns cognitect.test-runner.api
+(ns clojusc.test-runner.api
   (:refer-clojure :exclude [test])
   (:require
-    [cognitect.test-runner :as tr]))
+    [clojusc.test-runner :as tr]))
 
 (defn- do-test
   [{:keys [dirs nses patterns vars includes excludes]}]

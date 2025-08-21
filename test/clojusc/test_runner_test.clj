@@ -1,7 +1,7 @@
-(ns cognitect.test-runner-test
+(ns clojusc.test-runner-test
   (:require
     [clojure.test :refer :all]
-    [cognitect.test-runner :as tr]))
+    [clojusc.test-runner :as tr]))
 
 (deftest ns-filters
   (are [ns-names ns-regexes available selected]

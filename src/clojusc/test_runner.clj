@@ -1,8 +1,9 @@
-(ns cognitect.test-runner
+(ns clojusc.test-runner
   (:require [clojure.tools.namespace.find :as find]
             [clojure.java.io :as io]
             [clojure.test :as test]
-            [clojure.tools.cli :as cli])
+            [clojure.tools.cli :as cli]
+            [clojusc.test-reporter])
   (:refer-clojure :exclude [test]))
 
 (defn- ns-filter
