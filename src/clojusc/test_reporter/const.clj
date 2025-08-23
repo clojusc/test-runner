@@ -18,6 +18,7 @@
 (def group-sep (apply str (repeat term-width \=)))
 (def fn-indent "  ")
 (def fn-postdent " ")
+(def summary-indent "  ")
 (def red-b (c/colour attr/fg-red attr/bold))
 (def yellow-b (c/colour attr/fg-yellow attr/bold))
 (def magenta-b (c/colour attr/fg-magenta attr/bold))

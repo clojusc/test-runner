@@ -4,6 +4,7 @@
             [clojure.stacktrace :as stack]
             [clj-commons.format.exceptions :as ex]
             [clj-commons.ansi :as ansi]
+            [cuerdas.core :as str]
             [clojusc.colours.core :as c]
             [clojusc.colours.attr :as attr]
             [clojusc.test-reporter.const :as const])
@@ -74,12 +75,39 @@
   (c/println const/grey (str const/module-sep)))
 
 (defmethod test/report :summary [m]
-  (c/println const/blue (str "\n" const/group-sep))
-  (test/with-test-out
-   (println "\nRan" (:test m) "tests containing"
-            (+ (:pass m) (:fail m) (:error m)) "assertions.")
-   (println (:pass m) "passes, " (:fail m) "failures," (:error m) "errors."))
-  (c/println const/blue (str "\n" const/group-sep "\n")))
+  (let [summary-tmpl (str "\n%(sep)s\n"
+                          "Summary:\n"
+                          "%(indent)s%(sub-sep)s\n"
+                          "%(indent)s 🟠 %(test-count)s tests\n"
+                          "%(indent)s 🟠 %(assertion-count)s assertions\n"
+                          "%(indent)s%(sub-sep)s\n"
+                          "%(indent)s %(p-emoji)s %(pass-count)s passes\n"
+                          "%(indent)s %(f-emoji)s %(fail-count)s failures\n"
+                          "%(indent)s %(e-emoji)s %(error-count)s errors.\n"
+                          "%(indent)s%(sub-sep)s\n"
+                          "%(indent)sSuccess: %(percent)s\n"
+                          "%(sep)s\n")
+        test-count (:test m)
+        pass-count (:pass m)
+        fail-count (:fail m)
+        error-count (:error m)
+        assertion-count (+ pass-count fail-count error-count)
+        percent (if (zero? assertion-count)
+                  "N/A"
+                  (str (format "%.2f" (* 100.0 (/ pass-count assertion-count))) "%"))
+        summary-data {:sep const/group-sep
+                      :sub-sep (apply str (repeat 20 \-))
+                      :test-count test-count
+                      :assertion-count assertion-count
+                      :indent const/summary-indent
+                      :pass-count pass-count
+                      :fail-count fail-count
+                      :error-count error-count
+                      :p-emoji const/pass
+                      :f-emoji const/fail
+                      :e-emoji const/error
+                      :percent percent}]
+    (c/println const/blue (str/format summary-tmpl summary-data))))
 
 (defmethod test/report ::tc/trial [m]
   ;; Handle individual trial reporting

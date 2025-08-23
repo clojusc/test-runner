@@ -3,6 +3,7 @@
             [clojure.java.io :as io]
             [clojure.test :as test]
             [clojure.tools.cli :as cli]
+            [cuerdas.core :as str]
             [clojusc.colours.core :as c]
             [clojure.test.check.clojure-test]
             [clojusc.test-reporter]
@@ -66,14 +67,15 @@
 (defn test
   [options]
   (let [dirs (or (:dir options)
-               #{"test"})
+               #{"./test"})
       nses (->> dirs
                 (map io/file)
                 (mapcat find/find-namespaces-in-dir))
-      nses (filter (ns-filter options) nses)]
-    (c/println const/blue (str const/group-sep))
-    (println (format "\nRunning tests in: %s" (clojure.string/join ", " dirs)))
-    (c/println const/blue (str "\n" const/group-sep "\n"))
+      nses (filter (ns-filter options) nses)
+      header-tmpl "\n%(sep)s\nTests in: %(dirs)s\n%(sep)s\n"
+      header-data {:sep const/group-sep
+                   :dirs (clojure.string/join ", " dirs)}]
+    (c/println const/blue (str/format header-tmpl header-data))
     (dorun (map require nses))
     (try
       (filter-vars! nses (var-filter options))
