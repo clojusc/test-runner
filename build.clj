@@ -9,7 +9,6 @@
 (def class-dir "target/classes")
 
 (defn test "Run all the tests." [opts]
-  (println "\nRunning tests...")
   (let [basis    (b/create-basis {:aliases [:test]})
         combined (t/combine-aliases basis [:test])
         cmds     (b/java-command

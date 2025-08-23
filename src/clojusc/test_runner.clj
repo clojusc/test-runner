@@ -3,8 +3,10 @@
             [clojure.java.io :as io]
             [clojure.test :as test]
             [clojure.tools.cli :as cli]
+            [clojusc.colours.core :as c]
             [clojure.test.check.clojure-test]
-            [clojusc.test-reporter])
+            [clojusc.test-reporter]
+            [clojusc.test-reporter.const :as const])
   (:refer-clojure :exclude [test]))
 
 (defn- ns-filter
@@ -69,13 +71,15 @@
                 (map io/file)
                 (mapcat find/find-namespaces-in-dir))
       nses (filter (ns-filter options) nses)]
-  (println (format "\nRunning tests in %s" dirs))
-  (dorun (map require nses))
-  (try
-    (filter-vars! nses (var-filter options))
-    (apply test/run-tests (filter contains-tests? nses))
-    (finally
-      (restore-vars! nses)))))
+    (c/println const/blue (str const/group-sep))
+    (println (format "\nRunning tests in: %s" (clojure.string/join ", " dirs)))
+    (c/println const/blue (str "\n" const/group-sep "\n"))
+    (dorun (map require nses))
+    (try
+      (filter-vars! nses (var-filter options))
+      (apply test/run-tests (filter contains-tests? nses))
+      (finally
+        (restore-vars! nses)))))
 
 (defn- parse-kw
   [^String s]
