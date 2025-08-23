@@ -3,7 +3,7 @@ default: build
 clean:
 	clojure -T:build clean
 
-build:
+build: clean
 	clojure -T:build build
 
 lint:
@@ -15,7 +15,7 @@ test:
 ci:
 	clojure -T:build ci
 
-install:
+install: build
 	clojure -T:build install
 
 deploy:

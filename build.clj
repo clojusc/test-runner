@@ -5,7 +5,7 @@
             [deps-deploy.deps-deploy :as dd]))
 
 (def lib 'com.github.clojusc/test-runner)
-(def version "0.0.0-SNAPSHOT")
+(def version "0.1.0-SNAPSHOT")
 (def class-dir "target/classes")
 
 (defn test "Run all the tests." [opts]
